@@ -1,0 +1,42 @@
+To determine which Amazon Bedrock models are available to you using the AWS CLI, you'll need to use the AWS SDK or specific Bedrock API operations if they are available. As of my last update, Amazon Bedrock is a relatively new service, and direct CLI commands to list Bedrock models might not be available. However, you can use the AWS SDKs or the AWS Management Console to interact with Bedrock.
+
+Here's a general approach using the AWS SDK (e.g., Python with Boto3) to list available models:
+
+1. **Install Boto3**: If you haven't already, install Boto3 using pip:
+
+   ```sh
+   pip install boto3
+   ```
+
+2. **List Bedrock Models**: You can use the following Python script to list available models. Note that you might need to adjust the code based on the actual API endpoints and methods provided by Bedrock.
+
+   ```python
+   import boto3
+
+   # Initialize a session using your AWS credentials
+   session = boto3.Session()
+
+   # Initialize the Bedrock client
+   bedrock_client = session.client('bedrock')
+
+   try:
+       # List available models
+       response = bedrock_client.list_models()
+       for model in response['modelSummaries']:
+           print(f"Model Name: {model['modelName']}")
+           print(f"Model ARN: {model['modelArn']}")
+           print(f"Description: {model['description']}")
+           print("---------------------")
+   except Exception as e:
+       print(f"An error occurred: {e}")
+   ```
+
+3. **Run the Script**: Execute the script in your Python environment.
+
+   ```sh
+   python list_bedrock_models.py
+   ```
+
+If you prefer to use the AWS CLI directly, you might need to check the AWS documentation or wait for future updates that provide direct CLI commands for Bedrock.
+
+For the most current information, always refer to the [official AWS documentation](https://aws.amazon.com/documentation/bedrock/).
